@@ -479,6 +479,29 @@ orgs.newOrg('ecd.theia', 'eclipse-theia') {
         },
       ],
     },
+    orgs.newRepo('theia-security') {
+      private: true,
+      allow_forking: false,
+      auto_init: false,
+      default_branch: "master",
+      delete_branch_on_merge: true,
+      description: "Private repository to prepare and verify fixes for embargoed vulnerabilities in eclipse-theia/theia. Not used for regular development.",
+      has_discussions: false,
+      has_projects: false,
+      web_commit_signoff_required: false,
+      team_permissions: {
+        "ecd-theia-committers": "push",
+        "ecd-theia-project-leads": "maintain",
+        "ecd-theia-security": "maintain",
+        "eclipsefdn-security": "maintain",
+      },
+      branch_protection_rules: [
+        orgs.newBranchProtectionRule('master') {
+          is_admin_enforced: true,
+          required_approving_review_count: 1,
+        },
+      ],
+    },
     orgs.newRepo('theia-vscodecov') {
       allow_merge_commit: true,
       allow_update_branch: false,
