@@ -202,6 +202,19 @@ orgs.newOrg('ecd.theia', 'eclipse-theia') {
       workflows+: {
         default_workflow_permissions: "write",
       },
+      actions_policies: [
+        orgs.newRepoActionsPolicy('pull_request_target') {
+          include_workflows: [
+            ".github/workflows/pr-welcome.yml",
+            ".github/workflows/set-milestone-on-pr.yml",
+          ],
+          allowed_events: [
+            "pull_request_target",
+            "status",
+            "workflow_run",
+          ],
+        },
+      ],
       secrets: [
         orgs.newRepoSecret('DEEPL_API_TOKEN') {
           value: "********",
