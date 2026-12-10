@@ -508,6 +508,16 @@ orgs.newOrg('ecd.theia', 'eclipse-theia') {
       workflows+: {
         default_workflow_permissions: "write",
       },
+      actions_policies: [
+        orgs.newRepoActionsPolicy('pull_request_target') {
+          include_workflows: [
+            ".github/workflows/preview-remove.yml",
+          ],
+          allowed_events: [
+            "pull_request_target",
+          ],
+        },
+      ],
       webhooks: [
         orgs.newRepoWebhook('https://api.netlify.com/hooks/github') {
           content_type: "json",
