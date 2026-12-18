@@ -487,10 +487,11 @@ orgs.newOrg('ecd.theia', 'eclipse-theia') {
       delete_branch_on_merge: true,
       description: "Private repository to prepare and verify fixes for embargoed vulnerabilities in eclipse-theia/theia. Not used for regular development.",
       has_discussions: false,
-      has_projects: false,
+      has_projects: true,
       web_commit_signoff_required: false,
       team_permissions: {
         "ecd-theia-committers": "push",
+        "ecd-theia-contributors": "push",
         "ecd-theia-project-leads": "maintain",
         "ecd-theia-security": "maintain",
         "eclipsefdn-security": "maintain",
@@ -499,6 +500,11 @@ orgs.newOrg('ecd.theia', 'eclipse-theia') {
         orgs.newBranchProtectionRule('master') {
           is_admin_enforced: true,
           required_approving_review_count: 1,
+          bypass_pull_request_allowances: [
+            "@eclipse-theia/ecd-theia-project-leads",
+            "@eclipse-theia/ecd-theia-security",
+            "@eclipse-theia/eclipsefdn-security",
+          ],
         },
       ],
     },
